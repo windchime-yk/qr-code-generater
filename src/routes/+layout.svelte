@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
-  import DarkMode from '$lib/DarkMode.svelte';
+  import DarkMode from '#lib/DarkMode.svelte';
   import '../app.css';
 
   let { children }: { children: Snippet } = $props();
