@@ -18,8 +18,12 @@ const generateQrcode = async (
   type: Extention,
   options: Omit<Qrcode.QRCodeRenderersOptions, 'type'>
 ) => {
-  // Buffer は Node.js 固有の型なので、Web 標準の Uint8Array にして返す
-  if (type === 'png') return new Uint8Array(await Qrcode.toBuffer(url, { ...options, type }));
+  if (type === 'png') {
+    // Buffer は Uint8Array を継承しているのでそのまま返せる。
+    // 型上は SharedArrayBuffer の可能性が残り Hono の ctx.body() に渡せないが、
+    // toBuffer() が返すのは通常の ArrayBuffer を持つ Buffer なので型だけ合わせる
+    return (await Qrcode.toBuffer(url, { ...options, type })) as Uint8Array<ArrayBuffer>;
+  }
   return await Qrcode.toString(url, { ...options, type });
 };
 
