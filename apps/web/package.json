@@ -10,6 +10,9 @@
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch"
   },
+  "dependencies": {
+    "@qr-code-generater/api": "workspace:*"
+  },
   "devDependencies": {
     "@sveltejs/adapter-cloudflare": "^10.0.1",
     "@sveltejs/kit": "^3.5.3",

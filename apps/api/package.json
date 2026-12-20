@@ -1,0 +1,23 @@
+{
+  "name": "@qr-code-generater/api",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/app.ts"
+  },
+  "scripts": {
+    "dev": "node --watch src/server.ts",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "hono": "^5.0.3",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@hono/node-server": "^2.1.13",
+    "@types/node": "^24.10.0",
+    "@types/qrcode": "^1.5.6",
+    "typescript": "^6.0.3"
+  }
+}

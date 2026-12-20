@@ -20,7 +20,7 @@
   // URLSearchParams に任せて各値をエスケープする。素の文字列連結だと
   // 入力 URL に含まれる & や ? がクエリの区切りとして解釈されてしまう
   const qrImageUrl = $derived(
-    `https://qr.whyk.dev/api?${new URLSearchParams({
+    `/api?${new URLSearchParams({
       url: url || 'https://example.com',
       width: String(imageSize),
       type: selectedExtention,
