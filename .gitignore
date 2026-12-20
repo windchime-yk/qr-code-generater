@@ -4,8 +4,6 @@ build
 .svelte-kit
 .wrangler
 .cloudflare
-dist
-/package
 .env
 .env.*
 !.env.example
