@@ -1,0 +1,57 @@
+# apps/web（画面と、API を組み込んで配信する Worker）の CI。
+# apps/web は apps/api を読み込んでビルドするので、apps/api の変更でも走る。
+#
+# 本番へのデプロイはここでは行わない（main へのマージで Workers Builds が行う）。
+# ここで走る cf のコマンドはローカルで完結し、Cloudflare の認証情報は要らない。
+name: CI (Web)
+
+on:
+  pull_request:
+    paths: &paths
+      - apps/web/**
+      - apps/api/**
+      - package.json
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - biome.json
+      - .node-version
+      - .github/workflows/ci-web.yml
+  push:
+    branches: [main]
+    paths: *paths
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # package.json の packageManager と .node-version を読んで pnpm と Node.js を入れ、
+      # pnpm install --frozen-lockfile まで行う
+      - uses: pnpm/setup@v3
+        with:
+          cache: true
+          require-lockfile: true
+
+      - name: フォーマットとリント
+        run: pnpm exec biome ci apps/web
+
+      - name: 型チェック
+        run: pnpm --filter @qr-code-generater/web check
+
+      - name: ビルド
+        run: pnpm --filter @qr-code-generater/web build
+
+      # ビルド結果からデプロイ内容（Worker の設定とバインディング）を検証する。API には何も送らない
+      - name: デプロイの dry-run
+        run: pnpm --filter @qr-code-generater/web exec cf deploy --prebuilt --dry-run

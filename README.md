@@ -23,8 +23,12 @@ API の仕様は [apps/api/README.md](apps/api/README.md) を参照。
 pnpm install
 pnpm dev      # 画面と API をまとめて起動
 pnpm check    # 型チェック
+pnpm test     # テスト
 pnpm lint     # Lint とフォーマットのチェック
 ```
+
+PR と `main` への push では、変更があったアプリの CI（GitHub Actions）が走る。
+`apps/web` は `apps/api` を読み込んでビルドするので、`apps/api` を変更すると両方の CI が走る。
 
 ## デプロイ
 
