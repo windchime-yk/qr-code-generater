@@ -1,4 +1,6 @@
+packages:
+  - apps/*
 allowBuilds:
-  '@sveltejs/kit': true
+  "@sveltejs/kit": true
   esbuild: true
   workerd: true

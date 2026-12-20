@@ -1,0 +1,49 @@
+# apps/api（QR コード生成 API）の CI。
+# apps/api かワークスペース全体の設定が変わったときだけ走る。
+name: CI (API)
+
+on:
+  pull_request:
+    paths: &paths
+      - apps/api/**
+      - package.json
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - biome.json
+      - .node-version
+      - .github/workflows/ci-api.yml
+  push:
+    branches: [main]
+    paths: *paths
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # package.json の packageManager と .node-version を読んで pnpm と Node.js を入れ、
+      # pnpm install --frozen-lockfile まで行う
+      - uses: pnpm/setup@v3
+        with:
+          cache: true
+          require-lockfile: true
+
+      - name: フォーマットとリント
+        run: pnpm exec biome ci apps/api
+
+      - name: 型チェック
+        run: pnpm --filter @qr-code-generater/api check
+
+      - name: テスト
+        run: pnpm --filter @qr-code-generater/api test
