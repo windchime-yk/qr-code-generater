@@ -7,7 +7,8 @@ QRコード生成APIは[QR server](https://github.com/windchime-yk/qr-server)を
 
 ## デプロイ
 Cloudflare Workers（Static Assets）にデプロイしている。  
-設定は `wrangler.jsonc` にあり、`main` と `assets` があることで
-`@sveltejs/adapter-cloudflare` が Pages 向けではなく Workers 向けの出力を生成する。
+設定は [Cloudflare CLI（`cf`）](https://developers.cloudflare.com/cf/) の `cloudflare.config.ts` にある。
 
 `main` ブランチへの push で Workers Builds が自動デプロイする。
+Workers Builds の設定はビルドコマンド `pnpm run build`、デプロイコマンド `npx cf deploy --prebuilt`。
+`main` 以外のブランチは `npx cf workers versions create --prebuilt` でバージョンのアップロードのみ行い、本番には反映しない。
